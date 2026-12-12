@@ -1,0 +1,13 @@
+{
+  "manifestVersion": 1,
+  "id": "merlot_study_theme",
+  "name": "Merlot — A Study Theme",
+  "author": "CMMS",
+  "repoUrl": "https://github.com/Cristian-Millan/merlot-remnote",
+  "enableOnMobile": false,
+  "version": {"major": 1, "minor": 0, "patch": 0},
+  "theme": ["light", "dark"],
+  "description": "Tema de estudio en gris perla y negro mate. Títulos vino, negritas salvia y cifras en ámbar mediante etiquetas.",
+  "requestNative": false,
+  "requiredScopes": []
+}

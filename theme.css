@@ -1,0 +1,152 @@
+/* Merlot · RemNote · v1.0.0
+   Ajusta el interlineado aquí. Se conserva la fuente de RemNote. */
+/* Fondo claro. El modo oscuro conserva los fondos de RemNote. */
+:root { --cl-papel: #ECEDEC; }
+:is(.rn-pane, .rn-editor-container, .rn-doc-header, .rn-editor,
+    .rn-clr-background, .rn-clr-background-primary):not(.dark, .dark *) {
+  background-color: var(--cl-papel) !important;
+}
+.rn-editor:not(.dark, .dark *) { color: #303332; }
+
+.rn-editor {
+  --cl-ritmo: 1.55;
+  --cl-sec: #353535;
+  --cl-ter: #78566A;
+  --cl-clave: #893F55;
+  --cl-principal: #80334D;
+  --cl-ejemplo: #526B59;
+  --cl-duda: #995A3D;
+  --cl-enlace: #70566F;
+  --cl-linea: #A5AEA6;
+}
+.dark .rn-editor, .rn-editor.dark {
+  --cl-principal: #E6A6BD;
+  --cl-sec: #EAECE9;
+  --cl-ter: #D7B7CA;
+  --cl-clave: #E6A6BD;
+  --cl-ejemplo: #B3CDB9;
+  --cl-duda: #F3B581;
+  --cl-enlace: #D2B6E3;
+  --cl-linea: #68736A;
+}
+
+/* Lectura y posición del cursor */
+.rn-editor .rem-text {
+  line-height: var(--cl-ritmo) !important;
+}
+.rn-editor .rem-text:focus-within {
+  outline: none !important;
+  background-color: rgba(128, 51, 77, 0.04) !important;
+  border-radius: 4px;
+}
+
+/* Estructura. Los márgenes se aplican a la fila junto con su viñeta. */
+.rn-editor .rem-container--header-1 { margin-block-start: 1em; }
+.rn-editor .rem-container--header-2 { margin-block-start: .72em; }
+.rn-editor .rem-container--header-3 { margin-block-start: .42em; }
+.rn-editor .rem-text.rem-header--1 {
+  font-size: 1.48em !important;
+  font-weight: 750 !important;
+  color: var(--cl-principal) !important;
+  border-bottom: 1px solid var(--cl-linea);
+}
+.rn-editor .rem-text.rem-header--2 {
+  font-size: 1.23em !important;
+  color: var(--cl-sec) !important;
+  font-weight: 700 !important;
+}
+.rn-editor .rem-text.rem-header--3 {
+  font-size: 1.06em !important;
+  font-weight: 650 !important;
+  color: var(--cl-ter) !important;
+}
+
+/* Referencias y separadores de tarjetas */
+.rn-editor :is(.rn-rem-reference, .rem-reference-container) {
+  color: var(--cl-enlace) !important;
+  text-decoration: underline dotted var(--cl-enlace);
+  text-underline-offset: .18em;
+}
+.rn-editor .rn-card-delimiter {
+  color: var(--cl-principal) !important;
+  font-weight: 700;
+}
+
+/* Opcional. Usa una etiqueta por fila. Las referencias etiquetadas
+   no deben cambiar el estilo de la fila que las contiene. */
+.rn-editor :is(.rem-container, .rem, .rem-text)[data-rem-tags~="clave" i] {
+  border-inline-start: 4px solid var(--cl-clave);
+  padding-inline-start: .6em;
+}
+.rn-editor :is(.rem-container, .rem, .rem-text)[data-rem-tags~="ejemplo" i] {
+  border-inline-start: 3px dashed var(--cl-ejemplo);
+  padding-inline-start: .6em;
+}
+.rn-editor :is(.rem-container, .rem, .rem-text)[data-rem-tags~="duda" i] {
+  border-inline-start: 5px double var(--cl-duda);
+  padding-inline-start: .6em;
+}
+/* Merlot · Títulos de documento y secciones */
+.rn-doc-title { color: #80334D !important; }
+.dark .rn-doc-title, .rn-doc-title.dark { color: #E6A6BD !important; }
+.rn-editor .rem-text.rem-header--2 {
+  border-inline-start: 4px solid var(--cl-principal);
+  padding-inline-start: .55em;
+}
+/* Merlot · Jerarquía de subtítulos */
+.rn-editor { --cl-seccion: #913B58; --cl-subtema: #714D77; }
+.dark .rn-editor, .rn-editor.dark { --cl-seccion: #E8A7BF; --cl-subtema: #D6B3DC; }
+.rn-editor .rem-text.rem-header--2 {
+  color: var(--cl-seccion) !important;
+}
+.rn-editor .rem-text.rem-header--3,
+.rn-editor .rem-text:not([class*="rem-header--"]) > [id^="fast-rem-"] > .bold.linear-editor-item:only-child,
+.rn-editor .rem-text:not([class*="rem-header--"]) .EditorContainer > span:only-child > .bold:only-child {
+  color: var(--cl-subtema) !important;
+}
+/* Merlot · Fundidos de la ruta en modo claro */
+.rn-pane__top-bar:not(.dark, .dark *) .pointer-events-none[class*="linear-gradient(to_left,#fff0"] {
+  background-image: linear-gradient(to left, transparent, var(--cl-papel)) !important;
+}
+.rn-pane__top-bar:not(.dark, .dark *) .pointer-events-none[class*="linear-gradient(to_right,#fff0"] {
+  background-image: linear-gradient(to right, transparent, var(--cl-papel)) !important;
+}
+/* Merlot · Negro mate */
+.dark .rn-pane, .dark .rn-pane__top-bar, .dark .rn-doc-header,
+.dark .rn-editor, .dark .rn-editor-container, .dark .app-container--desktop-content,
+.dark .rn-pane .rn-clr-background-primary {
+  background-color: #1A1A1C !important;
+}
+.dark .rn-pane__top-bar, .dark .rn-editor, .dark .rn-editor-container {
+  color: #DAD9DA !important;
+}
+.dark .rn-editor {
+  --cl-principal: #E28C9E;
+  --cl-clave: #E28C9E;
+  --cl-seccion: #D68194;
+  --cl-subtema: #D6B3DC;
+  --cl-ejemplo: #B3CDB9;
+  --cl-duda: #F3B581;
+  --cl-enlace: #D2B6E3;
+}
+.dark .rn-doc-title { color: #E28C9E !important; }
+.dark .rn-editor .rem-text:focus-within {
+  background-color: rgba(226,140,158,.09) !important;
+}
+.dark .rn-pane__top-bar .pointer-events-none[class*="linear-gradient(to_left"] {
+  background-image: linear-gradient(to left, transparent, #1A1A1C) !important;
+}
+.dark .rn-pane__top-bar .pointer-events-none[class*="linear-gradient(to_right"] {
+  background-image: linear-gradient(to right, transparent, #1A1A1C) !important;
+}
+/* Merlot · Salvia y ámbar. Usa ##cifra en la viñeta y negrita en sus datos clave. */
+.rn-editor { --cl-salvia: #346047; --cl-ambar: #894B07; }
+.dark .rn-editor, .rn-editor.dark { --cl-salvia: #B8D8C0; --cl-ambar: #E8B978; }
+.rn-editor .rem-text:not([class*="rem-header--"]) :is(.linear-editor-item.bold:not(:only-child), .EditorContainer > span:not(:only-child) > .bold) {
+  color: var(--cl-salvia) !important;
+  font-weight: 750 !important;
+}
+.rn-editor :is(.rem[data-rem-tags~="cifra" i],.rem-container[data-rem-tags~="cifra" i] .rem) .rem-text:not([class*="rem-header--"]) .bold {
+  color: var(--cl-ambar) !important;
+  font-variant-numeric: tabular-nums;
+}
